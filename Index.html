@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroForge // The Ultimate Aviation Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- GLOBAL VARIABLES & THEME --- */
+        :root {
+            --bg-primary: #0a0f1d;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1f2937;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            --card-glow: rgba(59, 130, 246, 0.15);
+            --transition-speed: 0.3s;
+        }
+
+        /* --- BASE RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--text-main), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: rgba(11, 15, 29, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            padding: 180px 0 100px 0;
+            position: relative;
+            background: radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.08), transparent 40%),
+                        radial-gradient(circle at 10% 80%, rgba(59, 130, 246, 0.08), transparent 40%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-tagline {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent-cyan);
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+            box-shadow: 0 4px 14px var(--card-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            background-color: transparent;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-tertiary);
+            border-color: var(--text-muted);
+        }
+
+        /* --- LIVE COUNTER DISPLAY --- */
+        .telemetry-strip {
+            background-color: var(--bg-secondary);
+            border-y: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 4rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .telemetry-item .value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+
+        .telemetry-item .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.25rem;
+        }
+
+        /* --- DYNAMIC FLEET CATALOG --- */
+        #fleet {
+            padding: 100px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.6rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .aircraft-card {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .aircraft-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-header-visual {
+            height: 160px;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .aircraft-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 20px;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .aircraft-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .aircraft-origin {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .aircraft-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .specs-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+        }
+
+        .spec-item strong {
+            display: block;
+            color: var(--text-main);
+        }
+
+        .spec-item span {
+            color: var(--text-muted);
+        }
+
+        /* --- FLIGHT METRICS CALCULATOR --- */
+        #calculator {
+            padding: 100px 0;
+        }
+
+        .calc-wrapper {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .calc-grid, .fleet-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title { font-size: 2.5rem; }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .form-group input, .form-group select {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.8rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color var(--transition-speed);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .calc-results {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .result-box .res-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .result-box .res-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        /* --- INTERACTIVE TRIVIA ENGINE --- */
+        #quiz {
+            padding: 100px 0;
+            background-color: var(--bg-secondary);
+        }
+
+        .quiz-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .quiz-progress {
+            height: 4px;
+            background-color: var(--bg-tertiary);
+            width: 100%;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-bar {
+            height: 100%;
+            width: 25%;
+            background-color: var(--accent-cyan);
+            transition: width 0.4s ease;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 1rem;
+            text-align: left;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--transition-speed);
+        }
+
+        .option-btn:hover {
+            border-color: var(--accent-cyan);
+            background-color: var(--bg-tertiary);
+        }
+
+        .quiz-score-view {
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-score-view h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVIGATION NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">✈ AERO<span>FORGE</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#fleet">Fleet Database</a></li>
+                <li><a href="#calculator">Flight Planner</a></li>
+                <li><a href="#quiz">Hangar Trivia</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO COMPONENT -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-tagline">Comprehensive Open Source Aviation Database</p>
+                <h1 class="hero-title">Engineering The Skies</h1>
+                <p class="hero-desc">Explore technical telemetry, architectural evolution, and performance analytics across centuries of iconic civilian and military engineering structural designs.</p>
+                <div class="hero-buttons">
+                    <a href="#fleet" class="btn btn-primary">Explore Fleet</a>
+                    <a href="#calculator" class="btn btn-secondary">Flight Calculations</a>
+                </div>
+            </div>
+
+            <!-- Dashboard Telemetry Strip -->
+            <div class="telemetry-strip">
+                <div class="telemetry-item">
+                    <div class="value" id="count-speed">Mach 0.0</div>
+                    <div class="label">Fastest Atmospheric Airframe</div>
+                </div>
+                <div class="telemetry-item">
+                    <div class="value" id="count-alt">85,000 ft</div>
+                    <div class="label">Max Service Ceiling</div>
+                </div>
+                <div class="telemetry-item">
+                    <div class="value" id="count-range">8,400 nm</div>
+                    <div class="label">Ultra Long Haul Radius</div>
+                </div>
+                <div class="telemetry-item">
+                    <div class="value" id="count-fleet">4 Categories</div>
+                    <div class="label">Open Source Metrics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FLEET CATALOG ARCHITECTURE SECTION -->
+    <section id="fleet">
+        <div class="container">
+            <h2 class="section-title">Aircraft Repository</h2>
+            <p class="section-subtitle">Filter through architectural data models cataloged across aviation historical development segments.</p>
+
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterFleet('all', this)">All Specs</button>
+                <button class="tab-btn" onclick="filterFleet('commercial', this)">Commercial Haulers</button>
+                <button class="tab-btn" onclick="filterFleet('military', this)">Combat Tactical</button>
+                <button class="tab-btn" onclick="filterFleet('historical', this)">Pioneering Era</button>
+            </div>
+
+            <div class="fleet-grid" id="fleet-grid-target">
+                <!-- Javascript will inject entries dynamically to maintain scannable structure -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FLIGHT CALCULATOR REGION -->
+    <section id="calculator">
+        <div class="container">
+            <h2 class="section-title">Performance Estimator</h2>
+            <p class="section-subtitle">Simulate logistical parameters based on airframe technical fuel burns and cruising speeds.</p>
+
+            <div class="calc-wrapper">
+                <div class="calc-grid">
+                    <div class="form-group">
+                        <label for="calc-aircraft">Select Target Airframe Template</label>
+                        <select id="calc-aircraft" onchange="runCalculations()">
+                            <option value="b747">Boeing 747-8 Intercontinental</option>
+                            <option value="sr71">Lockheed SR-71 Blackbird</option>
+                            <option value="cessna">Cessna 172 Skyhawk</option>
+                            <option value="concorde">Aérospatiale/BAC Concorde</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="calc-distance">Target Leg Distance (Nautical Miles)</label>
+                        <input type="number" id="calc-distance" value="2500" min="1" max="12000" oninput="runCalculations()">
+                    </div>
+                </div>
+
+                <div class="calc-results">
+                    <div class="result-box">
+                        <div class="res-value" id="res-time">0.0h</div>
+                        <div class="res-label">Est. ETE (Hours)</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="res-value" id="res-fuel">0 lbs</div>
+                        <div class="res-label">Estimated Fuel Load</div>
+                    </div>
+                    <div class="result-box">
+                        <div class="res-value" id="res-mach">0.00</div>
+                        <div class="res-label">Cruising Mach Target</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIVIA ENGINE COMPONENT -->
+    <section id="quiz">
+        <div class="container">
+            <h2 class="section-title">Hangar Knowledge Verification</h2>
+            <p class="section-subtitle">Test your engineering and aerodynamic knowledge profiles.</p>
+
+            <div class="quiz-container">
+                <div id="quiz-active-state">
+                    <div class="quiz-progress">
+                        <div class="quiz-progress-bar" id="quiz-progress-indicator"></div>
+                    </div>
+                    <div class="question-text" id="quiz-question-box">Loading validation node...</div>
+                    <div class="options-list" id="quiz-options-box">
+                        <!-- Option items rendered directly here -->
+                    </div>
+                </div>
+
+                <div class="quiz-score-view" id="quiz-score-state">
+                    <h3>Validation Cycle Concluded</h3>
+                    <p class="section-subtitle" id="quiz-final-score-text">You scored 0 out of 0 targets.</p>
+                    <button class="btn btn-primary" onclick="resetQuiz()">Re-initialize System Grid</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPOSITORY METADATA FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AeroForge System Directory. Source code open-sourced under the MIT License framework.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted)">
+                Engineered for GitHub structural presentation portfolios. Built with vanilla HTML/CSS/JS.
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOGICAL DATA MODULE (JAVASCRIPT RUNTIME) -->
+    <script>
+        /* --- CORE FLEET STRUCTURAL DATABASE --- */
+        const fleetDatabase = [
+            {
+                id: "b747",
+                name: "Boeing 747-8I",
+                category: "commercial",
+                origin: "United States",
+                icon: "🛫",
+                badge: "Queen of the Skies",
+                desc: "The final commercial passenger iteration of the classic wide-body quad-jet, boasting a redesigned super-critical wing profile and lower emission powerplants.",
+                specs: { speed: "Mach 0.855", ceiling: "43,100 ft", range: "7,730 nm", engine: "GEnx-2B67" }
+            },
+            {
+                id: "sr71",
+                name: "Lockheed SR-71",
+                category: "military",
+                origin: "United States",
+                icon: "⚡",
+                badge: "Strategic Recon",
+                desc: "Titanium skin structure framework operating at continuous extreme thermal variations, engineered to outrun surface-to-air missiles utilizing radical ramjet-bypass cycles.",
+                specs: { speed: "Mach 3.32", ceiling: "85,000 ft", range: "2,900 nm", engine: "Pratt & Whitney J58" }
+            },
+            {
+                id: "concorde",
+                name: "Aérospatiale Concorde",
+                category: "commercial",
+                origin: "UK / France",
+                icon: "📐",
+                badge: "Supersonic Icon",
+                desc: "An engineering marvel utilizing an iconic double-delta wing setup and complex fuel-transfer thermal management systems to sustain Mach 2 cruise velocities.",
+                specs: { speed: "Mach 2.04", ceiling: "60,000 ft", range: "3,900 nm", engine: "Rolls-Royce Olympus 593" }
+            },
+            {
+                id: "wflyer",
+                name: "Wright Flyer I",
+                category: "historical",
+                origin: "United States",
+                icon: "🪵",
+                badge: "The Origin",
+                desc: "The ancestral catalyst for modern flight aerodynamics. Utilizing a spruce frame canvas cover and unique wing-warping system inputs for lateral dynamic roll controls.",
+                specs: { speed: "26 knots", ceiling: "30 ft", range: "0.15 nm", engine: "Custom 12 hp Inline-4" }
+            },
+            {
+                id: "f22",
+                name: "Lockheed Martin F-22 Raptor",
+                category: "military",
+                origin: "United States",
+                icon: "🦅",
+                badge: "5th Gen Air Dominance",
+                desc: "Combines signature-reducing low-observable geometric shapes with highly agile pitch/roll two-dimensional thrust vectoring nozzles for dominant aerial management.",
+                specs: { speed: "Mach 2.25", ceiling: "65,000 ft", range: "1,600 nm", engine: "Pratt & Whitney F119" }
+            },
+            {
+                id: "spitfire",
+                name: "Supermarine Spitfire",
+                category: "historical",
+                origin: "United Kingdom",
+                icon: "🎖️",
+                badge: "WWII Defender",
+                desc: "Famous for its unique high-efficiency elliptical aerodynamic wing layout, offering exceptionally low drag coefficient margins during high-G combat turning operations.",
+                specs: { speed: "310 knots", ceiling: "36,500 ft", range: "410 nm", engine: "Rolls-Royce Merlin" }
+            }
+        ];
+
+        /* --- PERFORMANCE PROFILE CONFIGURATION MAP --- */
+        const performanceProfiles = {
+            b747: { speedKnots: 490, fuelBurnPerHourLbs: 22000, mach: 0.85 },
+            sr71: { speedKnots: 1910, fuelBurnPerHourLbs: 44000, mach: 3.2 },
+            cessna: { speedKnots: 120, fuelBurnPerHourLbs: 50, mach: 0.16 },
+            concorde: { speedKnots: 1170, fuelBurnPerHourLbs: 45000, mach: 2.02 }
+        };
+
+        /* --- TRIVIA SYSTEM DATA MATRIX --- */
+        const triviaQuestions = [
+            {
+                q: "What aerodynamic phenomenon causes an induced roll when an aircraft experiences yaw conditions?",
+                options: ["Dihedral Effect", "Mach Tuck", "Adverse Yaw", "Coandă Effect"],
+                correct: 0
+            },
+            {
+                q: "The Pitot-Static array direct line inputs determine which vital glass panel layout item?",
+                options: ["Attitude Indicator", "Airspeed Indicator", "Magnetic Compass", "Exhaust Gas Temp"],
+                correct: 1
+            },
+            {
+                q: "Which experimental frame design was the initial aircraft to surpass Mach 1 in level controlled flight?",
+                options: ["North American X-15", "Lockheed A-12", "Bell X-1", "Douglas D-558-II"],
+                correct: 2
+            },
+            {
+                q: "What structural modification minimizes wingtip vortex induced drag coefficients?",
+                options: ["Vortex Generators", "Fowler Flaps", "Canards", "Winglets / Sharklets"],
+                correct: 3
+            }
+        ];
+
+        /* --- STATE VARIABLES --- */
+        let currentQuestionIndex = 0;
+        let userScore = 0;
+
+        /* --- ENGINE INITIALIZATION ON RESOURCE MOUNT --- */
+        window.addEventListener('DOMContentLoaded', () => {
+            renderFleetCards('all');
+            runCalculations();
+            initAnimateCounters();
+            resetQuiz();
+        });
+
+        /* --- COUNTER ANIMATOR SYSTEM --- */
+        function initAnimateCounters() {
+            document.getElementById('count-speed').innerText = "Mach 3.32";
+            document.getElementById('count-alt').innerText = "85,000 FT";
+            document.getElementById('count-range').innerText = "7,730 NM";
+        }
+
+        /* --- FLEET RENDERING COMPONENT FUNCTION --- */
+        function renderFleetCards(filterType) {
+            const gridTarget = document.getElementById('fleet-grid-target');
+            gridTarget.innerHTML = '';
+
+            const filteredData = filterType === 'all' 
+                ? fleetDatabase 
+                : fleetDatabase.filter(item => item.category === filterType);
+
+            filteredData.forEach(airframe => {
+                const card = document.createElement('div');
+                card.className = 'aircraft-card';
+                card.innerHTML = `
+                    <div class="card-header-visual">
+                        ${airframe.icon}
+                        <span class="aircraft-badge">${airframe.badge}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="aircraft-name">${airframe.name}</h3>
+                        <div class="aircraft-origin">
+                            <span>Origin: <strong>${airframe.origin}</strong></span>
+                            <span style="color:var(--accent-blue)">${airframe.category.toUpperCase()}</span>
+                        </div>
+                        <p class="aircraft-desc">${airframe.desc}</p>
+                        <div class="specs-mini">
+                            <div class="spec-item"><span>Max Velocity</span><strong>${airframe.specs.speed}</strong></div>
+                            <div class="spec-item"><span>Max Altitude</span><strong>${airframe.specs.ceiling}</strong></div>
+                            <div class="spec-item"><span>Max Range</span><strong>${airframe.specs.range}</strong></div>
+                            <div class="spec-item"><span>Powerplant</span><strong>${airframe.specs.engine}</strong></div>
+                        </div>
+                    </div>
+                `;
+                gridTarget.appendChild(card);
+            });
+        }
+
+        function filterFleet(category, buttonEl) {
+            // Cycle UI element statuses
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            buttonEl.classList.add('active');
+            renderFleetCards(category);
+        }
+
+        /* --- LOGISTICAL CALCULATION FUNCTIONS --- */
+        function runCalculations() {
+            const chosenAirframe = document.getElementById('calc-aircraft').value;
+            const distanceInput = parseFloat(document.getElementById('calc-distance').value) || 0;
+            
+            const profile = performanceProfiles[chosenAirframe];
+            
+            if (!profile || distanceInput <= 0) {
+                updateCalcDisplay(0, 0, 0);
+                return;
+            }
+
+            // Calculations
+            const durationHours = distanceInput / profile.speedKnots;
+            const totalFuelBurn = durationHours * profile.fuelBurnPerHourLbs;
+            
+            updateCalcDisplay(durationHours.toFixed(2), Math.round(totalFuelBurn).toLocaleString(), profile.mach);
+        }
+
+        function updateCalcDisplay(time, fuel, mach) {
+            document.getElementById('res-time').innerText = `${time}h`;
+            document.getElementById('res-fuel').innerText = `${fuel} lbs`;
+            document.getElementById('res-mach').innerText = mach.toFixed(2);
+        }
+
+        /* --- INTERACTIVE QUIZ ENGINE CORE INTERACTION --- */
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userScore = 0;
+            document.getElementById('quiz-score-state').style.display = 'none';
+            document.getElementById('quiz-active-state').style.display = 'block';
+            displayQuestion();
+        }
+
+        function displayQuestion() {
+            const currentQuestion = triviaQuestions[currentQuestionIndex];
+            
+            // Progress Indicator Update
+            const visualProgressPercentage = ((currentQuestionIndex) / triviaQuestions.length) * 100;
+            document.getElementById('quiz-progress-indicator').style.width = `${visualProgressPercentage}%`;
+
+            // Text Loading
+            document.getElementById('quiz-question-box').innerText = currentQuestion.q;
+            
+            const optionsBox = document.getElementById('quiz-options-box');
+            optionsBox.innerHTML = '';
+
+            currentQuestion.options.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = optText;
+                btn.onclick = () => evaluationSelection(index);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function evaluationSelection(selectedIndex) {
+            const currentQuestion = triviaQuestions[currentQuestionIndex];
+            if (selectedIndex === currentQuestion.correct) {
+                userScore++;
+            }
+
+            currentQuestionIndex++;
+            if (currentQuestionIndex < triviaQuestions.length) {
+                displayQuestion();
+            } else {
+                renderQuizResults();
+            }
+        }
+
+        function renderQuizResults() {
+            document.getElementById('quiz-active-state').style.display = 'none';
+            const scoreStateSection = document.getElementById('quiz-score-state');
+            scoreStateSection.style.display = 'block';
+            
+            document.getElementById('quiz-final-score-text').innerText = 
+                `Verification sequence output: Correctly identified ${userScore} out of ${triviaQuestions.length} aerodynamic targets.`;
+        }
+    </script>
+</body>
+</html>
